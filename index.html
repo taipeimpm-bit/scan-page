@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>掃描解答系統</title>
+
+  <!-- 讓iPad像App -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    #status {
+      font-size: 28px;
+      opacity: 0.8;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="status">請掃描 QRCode</div>
+  <input id="scanInput" autofocus />
+
+  <script>
+    const input = document.getElementById("scanInput");
+    const status = document.getElementById("status");
+
+    // 保持焦點（防止被點掉）
+    setInterval(() => {
+      input.focus();
+    }, 500);
+
+    input.addEventListener("input", function() {
+      let code = input.value.trim();
+
+      if (!code) return;
+
+      status.innerText = "讀取中...";
+
+      // 🔥 核心：直接跳轉（支援你那種超長網址）
+      if (code.startsWith("http")) {
+        window.location.href = code;
+      } else {
+        // 如果未來你改用「短碼」，可以用這段
+        window.location.href =
+          "https://downloadcenter.mpmmath.com/DownloadCenter/MPMTWAnsKey/PdfViewV2.html?" + code;
+      }
+
+      // 清空，準備下一次掃描
+      input.value = "";
+    });
+  </script>
+
+</body>
+</html>
